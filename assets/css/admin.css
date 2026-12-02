@@ -1,0 +1,122 @@
+/**
+ * Media Folders & AI Alt Text — admin styles.
+ * List-view folder sidebar layout for the Media Library.
+ */
+
+/**
+ * The sidebar is printed by PHP into the content column, ahead
+ * of the media list, and laid out in normal document flow — no
+ * fixed positioning and no JavaScript moves it. On desktop it
+ * floats left and the media list (.wrap) takes the remaining
+ * width beside it; on narrower screens it stacks above the
+ * list. Because the panel lives inside #wpbody-content, which
+ * core already offsets for the admin menu, it can never slide
+ * underneath the menu — expanded, folded or responsive. The
+ * body class is only set in list view, when the sidebar exists.
+ */
+#medifoai-folder-sidebar {
+	box-sizing: border-box;
+	background: #fff;
+	border: 1px solid #dcdcde;
+	padding: 12px 14px;
+	margin-bottom: 16px;
+}
+
+@media screen and (min-width: 1024px) {
+	#medifoai-folder-sidebar {
+		float: left;
+		width: 240px;
+		margin-right: 24px;
+	}
+
+	/* The media list takes the remaining width beside the panel. */
+	body.medifoai-has-folder-sidebar #wpbody-content .wrap {
+		margin-left: 264px;
+	}
+
+	/* Contain the floated panel inside the content column so it
+	   cannot spill over the footer. */
+	body.medifoai-has-folder-sidebar #wpbody-content {
+		display: flow-root;
+	}
+}
+
+#medifoai-folder-sidebar .medifoai-sidebar-title {
+	margin: 0 0 10px;
+	font-size: 14px;
+}
+
+#medifoai-folder-sidebar h3 {
+	margin: 14px 0 8px;
+	font-size: 13px;
+}
+
+.medifoai-folder-tree,
+.medifoai-folder-children {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.medifoai-folder-children {
+	padding-left: 14px;
+}
+
+.medifoai-folder-link {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	gap: 8px;
+	padding: 5px 8px;
+	border-radius: 4px;
+	text-decoration: none;
+	color: #1d2327;
+}
+
+.medifoai-folder-link:hover {
+	background: #f0f0f1;
+}
+
+.medifoai-folder-link.medifoai-active {
+	background: #2271b1;
+	color: #fff;
+}
+
+.medifoai-folder-count {
+	font-size: 11px;
+	background: rgba(0, 0, 0, 0.08);
+	border-radius: 8px;
+	padding: 0 7px;
+	line-height: 16px;
+}
+
+.medifoai-folder-link.medifoai-active .medifoai-folder-count {
+	background: rgba(255, 255, 255, 0.25);
+}
+
+.medifoai-folder-manage,
+.medifoai-folder-create {
+	border-top: 1px solid #dcdcde;
+	margin-top: 14px;
+	padding-top: 4px;
+}
+
+.medifoai-folder-manage input[type="text"],
+.medifoai-folder-create input[type="text"],
+.medifoai-folder-create select {
+	width: 100%;
+	margin-bottom: 8px;
+}
+
+.medifoai-delete-folder-form {
+	margin-top: 8px;
+}
+
+#medifoai-target-folder-select {
+	margin-left: 8px;
+	vertical-align: middle;
+}
+
+.medifoai-generate-status {
+	margin-left: 6px;
+}
